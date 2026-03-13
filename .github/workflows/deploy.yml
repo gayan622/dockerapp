@@ -10,11 +10,12 @@ jobs:
     runs-on: self-hosted
 
     steps:
-      - name: Checkout Code
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Docker Build
+      - name: Deploy Docker Containers
         run: |
+          cd $GITHUB_WORKSPACE
           docker compose down
           docker compose build
           docker compose up -d

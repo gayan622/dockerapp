@@ -15,7 +15,6 @@ jobs:
 
       - name: Deploy Docker Containers
         run: |
-          cd $GITHUB_WORKSPACE
-          docker compose down
-          docker compose build
-          docker compose up -d
+          cd /home/rasika/projects
+          docker compose down || true
+          docker compose up -d --build
